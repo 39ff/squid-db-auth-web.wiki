@@ -34,3 +34,4 @@ apt install mariadb-server
 
 # CentOS7
 yum install perl-DBD-mysql
+
