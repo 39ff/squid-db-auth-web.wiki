@@ -35,3 +35,11 @@ apt install mariadb-server
 # CentOS7
 yum install perl-DBD-mysql
 
+
+
+# squidmin Setup
+
+## Create an Administrator
+```
+php artisan db:seed --class=CreateAdministratorSeeder
+```
