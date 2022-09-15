@@ -25,16 +25,22 @@ apt install mariadb-server
 
 
 
-## Configure squid.conf
-
-
-
-
-
 
 # CentOS7
 yum install perl-DBD-mysql
 
+
+
+
+## Configure squid.conf
+```
+auth_param basic program /usr/lib/squid/basic_db_auth --dsn "DBI:mysql:host=172.17.0.1;port=3306;database=laravel;" --user phper --password secret --table squid_users --plaintext --persist
+auth_param basic children 5
+auth_param basic realm Web-Proxy
+auth_param basic credentialsttl 1 minute
+auth_param basic casesensitive off
+acl db-auth proxy_auth REQUIRED
+```
 
 
 # squidmin Setup
